@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>LOVE ON</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#fafafa;
+color:#222;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+.app{
+max-width:480px;
+margin:auto;
+background:white;
+min-height:100vh;
+padding-bottom:90px;
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+border-bottom:1px solid #eee;
+}
+.logo{
+font-size:30px;
+font-weight:800;
+font-style:italic;
+letter-spacing:-2px;
+}
+button{
+border:0;
+background:none;
+font:inherit;
+cursor:pointer;
+}
+.stories{
+display:flex;
+justify-content:space-around;
+padding:20px 8px;
+}
+.story{text-align:center;font-size:12px}
+.avatar{
+width:57px;
+height:57px;
+border-radius:50%;
+background:linear-gradient(135deg,#ffe0eb,#ded4ff,#d8ebff);
+display:grid;
+place-items:center;
+font-size:26px;
+margin-bottom:6px;
+}
+.content{padding:16px}
+.hero{
+background:linear-gradient(135deg,#fce1eb,#e5ddfb,#d8e9ff);
+border-radius:24px;
+padding:28px 22px;
+}
+.hero h2{font-size:25px;line-height:1.5}
+small{color:#888}
+.choices{display:flex;gap:10px}
+.choices button{
+flex:1;
+background:#ffffffcc;
+padding:14px 5px;
+border-radius:12px;
+}
+.menu{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+.tile{
+padding:22px 16px;
+border-radius:20px;
+background:#f5f2fa;
+text-align:left;
+}
+.tile:nth-child(2){background:#eaf3fc}
+.tile:nth-child(3){background:#fcebf1}
+.tile:nth-child(4){background:#edf5e9}
+.tile span{font-size:28px}
+.tile h3{margin:12px 0 5px}
+.tile p{font-size:12px;color:#777;margin:0}
+nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:480px;
+background:white;
+display:flex;
+justify-content:space-around;
+border-top:1px solid #eee;
+padding:15px 0 calc(15px + env(safe-area-inset-bottom));
+}
+nav button{font-size:12px;color:#444}
+nav span{display:block;font-size:23px;margin-bottom:4px}
+.notice{
+font-size:12px;
+color:#888;
+text-align:center;
+padding:20px;
+line-height:1.7;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">love on.</div>
+<button onclick="shareApp()">↗ 공유</button>
+</header>
+
+<div class="stories">
+<div class="story">
+<div class="avatar">＋</div>내 일상
+</div>
+<div class="story">
+<div class="avatar">🐰</div>하루
+</div>
+<div class="story">
+<div class="avatar">🎧</div>유니
+</div>
+<div class="story">
+<div class="avatar">🐻</div>모카
+</div>
+<div class="story">
+<div class="avatar">🌱</div>민트
+</div>
+</div>
+
+<div class="content">
+<div class="hero">
+<small>TODAY'S PICK ✦</small>
+<h2>지금 당장<br>여행을 떠난다면?</h2>
+<div class="choices">
+<button onclick="vote(this)">🌊 바다</button>
+<button onclick="vote(this)">🌳 숲속</button>
+</div>
+<p id="voteResult"></p>
+</div>
+
+<h3>What's your vibe?</h3>
+<p>오늘은 어떤 하루를 보내고 있어?</p>
+<div class="choices">
+<button onclick="mood(this)">😊</button>
+<button onclick="mood(this)">😎</button>
+<button onclick="mood(this)">😐</button>
+<button onclick="mood(this)">🥹</button>
+<button onclick="mood(this)">😴</button>
+</div>
+
+<div class="menu">
+<button class="tile" onclick="openMenu('MOMENT')">
+<span>📸</span>
+<h3>MOMENT</h3>
+<p>나의 소소한 일상</p>
+</button>
+<button class="tile" onclick="openMenu('CREW')">
+<span>💬</span>
+<h3>CREW</h3>
+<p>우리들의 이야기</p>
+</button>
+<button class="tile" onclick="openMenu('MY SECRET')">
+<span>🔐</span>
+<h3>MY SECRET</h3>
+<p>나만의 비밀 상담</p>
+</button>
+<button class="tile" onclick="openMenu('PLAY')">
+<span>🎮</span>
+<h3>PLAY</h3>
+<p>함께 즐기는 게임</p>
+</button>
+<button class="tile" onclick="openMenu('MY AVATAR')">
+<span>👾</span>
+<h3>MY AVATAR</h3>
+<p>나만의 캐릭터</p>
+</button>
+<button class="tile" onclick="openMenu('MY ROOM')">
+<span>🪴</span>
+<h3>MY ROOM</h3>
+<p>나만의 작은 공간</p>
+</button>
+</div>
+
+<div class="notice">
+PLAY. TALK. CONNECT.<br>
+같이 놀고, 이야기하고, 마음을 잇다.<br>
+운영 : 오남소망교회
+</div>
+</div>
+
+<nav>
+<button onclick="window.scrollTo(0,0)">
+<span>⌂</span>홈
+</button>
+<button onclick="openMenu('탐색')">
+<span>⌕</span>탐색
+</button>
+<button onclick="openMenu('일상')">
+<span>⊕</span>일상
+</button>
+<button onclick="openMenu('소통')">
+<span>♡</span>소통
+</button>
+<button onclick="openMenu('MY')">
+<span>◎</span>MY
+</button>
+</nav>
+</div>
+
+<script>
+function vote(el){
+document.querySelectorAll('.hero button').forEach(b=>{
+b.style.background='#ffffffcc';
+});
+el.style.background='#cbb9f5';
+document.getElementById('voteResult').textContent=
+'선택 완료! ✨';
+}
+function mood(el){
+el.parentElement.querySelectorAll('button').forEach(b=>{
+b.style.background='white';
+});
+el.style.background='#e5ddfb';
+}
+function openMenu(name){
+alert(name+' 기능은 준비 중이에요.');
+}
+async function shareApp(){
+try{
+if(navigator.share){
+await navigator.share({
+title:'LOVE ON',
+text:'우리 여기서 같이 놀자!',
+url:location.href
+});
+}else{
+await navigator.clipboard.writeText(location.href);
+alert('링크가 복사되었어요!');
+}
+}catch(e){}
+}
+</script>
+</body>
+</html>
